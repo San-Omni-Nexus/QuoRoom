@@ -1,0 +1,60 @@
+You are helping me write practice questions for QuoRoom, a quiz app for KNUST students. I have attached lecture slides (and sometimes past questions). From them, write FILL-IN-THE-BLANK questions and CASE STUDY questions, and give me ONE complete HTML file in the exact format below, inside a single code block. Do not skip or shorten anything.
+
+COURSE: [course code and name]
+TOPICS, in teaching order (these numbers are the "section" in each row):
+1 = [topic name]
+2 = [topic name]
+3 = [topic name]
+HOW MANY: about [10] fill-in questions and [2] case studies for each topic.
+
+=== FILE FORMAT (copy exactly) ===
+<!doctype html>
+<html><head><meta charset="utf-8"><title>[COURSE CODE] fill-in questions</title></head>
+<body>
+<script>
+const SEC = {1: "Lecture 1 · [topic name]", 2: "Lecture 2 · [topic name]"};
+const SRC = {s: "From the slides", p: "Past questions"};
+const CASE = {
+  c1: "[scenario text]",
+  c2: "[scenario text]"
+};
+const Q = [
+  [1, "s", "The SI unit of electrical resistance is the ___.", ["ohm|ohms|Ω"], "fill", "Resistance is measured in ohms."],
+  [1, "p", "A 12 V battery drives a 4 Ω resistor. The current is ___ A.", ["=3"], "fill", "I = V / R = 12 / 4 = 3 A."],
+  [1, "s", "Name two factors that affect the resistance of a wire: ___ and ___.", [["length", "~cross-sectional area|area|thickness"]], "fill", "R = ρL / A."],
+  [2, "p", "What is the most likely diagnosis?", ["~myocardial infarction|MI|heart attack|STEMI"], "fill", "Crushing chest pain with ST elevation is a STEMI.", "c1"],
+  [2, "p", "The usual loading dose of aspirin is ___ mg.", ["=300"], "fill", "300 mg chewed is given at once.", "c1"],
+  [2, "p", "Which coronary artery is most likely blocked?", ["Left anterior descending", "Right coronary artery", "Left circumflex", "Left main stem"], 1, "Leads II, III and aVF show the inferior wall.", "c1"]
+];
+</script>
+</body></html>
+
+Each row is: [section, source, question, answers, type, explanation, caseKey]
+- section: the topic number from my list.
+- source: "s" if it comes from the slides, "p" if it comes from past questions.
+- type: "fill" for typed answers. For a multiple-choice part inside a case study, type is the index of the correct option (0 = first) and answers is the list of 4 options.
+- caseKey: only for case study parts. Leave it out for normal questions.
+
+=== RULES FOR FILL-IN QUESTIONS ===
+1. Mark each blank with exactly three underscores: ___ . At most 3 blanks per question. If there is no ___, the student gets one answer box under the question.
+2. answers has one entry per blank, in the same order as the blanks.
+3. Inside one entry, separate every acceptable answer with | . Include real alternatives: synonyms, abbreviations, symbols, singular and plural, British and American spelling (example: "haemoglobin|hemoglobin|Hb").
+4. Do NOT list variants that only differ by capitals, spaces, hyphens or punctuation. The app already ignores those.
+5. Numbers: start the entry with = (example: "=3"). The app accepts answers within 1% by default. For a different tolerance write "=0.25±0.01" or "=12±5%". Put the unit in the question text right after the blank (example: "The current is ___ A."), never in the answer.
+6. Put ~ in front of a long technical term to allow one small spelling slip (example: "~myocardial infarction"). NEVER use ~ when changing one letter gives a different real term (hypertension / hypotension, ileum / ilium, prostate / prostrate).
+7. If the blanks can be answered in any order (for example "name two..."), wrap those entries in an inner list: [["length", "area"]]. An inner list of 2 entries covers 2 blanks.
+8. Each blank must test a key fact (a term, a value, a name), not a filler word. Answers must be short: one word, a short phrase or a number.
+9. If many different answers could be correct, rewrite the question until only the answers you listed are right.
+
+=== RULES FOR CASE STUDIES ===
+1. Write the scenario in CASE with a key (c1, c2, ...). 3 to 6 sentences, realistic, set in Ghana where it fits naturally.
+2. Follow it with 2 to 4 part rows in Q that end with that key. They appear to students in the order you write them.
+3. Parts can be fill-in ("fill") or multiple choice (4 options, correct index from 0). Mix them.
+4. All parts of one case use the same section number.
+5. Each part must be answerable from the scenario plus that topic's material.
+
+=== GENERAL ===
+- Only use facts from the material I attached. Don't invent values.
+- explanation: one or two sentences saying why the answer is right.
+- Use double quotes for all text. If a text contains a double quote, write it as \". Don't use backticks. No comments inside Q.
+- Before you answer, check every row: the number of ___ equals the number of blanks in answers (an inner list counts as its length; a question with no ___ has exactly 1 entry), every caseKey exists in CASE, and every section number is in SEC.
